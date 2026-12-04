@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script src="firebase-config.js"></script><script>window.claude=window.claude||{use:async()=>null}</script><meta name="theme-color" content="#08090c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="VN Treinos"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="apple-touch-icon" href="data:image/png;base64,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">
+<title>VN Treinos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+:root{--bg:#f3f0e9;--card:#fff;--tx:#15171d;--mut:#6f6b63;--bd:#e4dfd3;--accent:#f5a524;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#08090c;--card:#13151b;--tx:#f4f1ea;--mut:#8f93a0;--bd:#232733;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#08090c;--card:#13151b;--tx:#f4f1ea;--mut:#8f93a0;--bd:#232733;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding-bottom:84px}
+header{display:flex;align-items:center;gap:10px;padding:14px 16px 6px}
+header h1{font-size:19px;margin:0;line-height:1.1}header small{color:var(--mut);font-size:12px}
+main{padding:8px 16px;max-width:640px;margin:auto}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin:10px 0}
+h2{font-size:20px;margin:10px 0 4px}h3{margin:0 0 6px;font-size:16px}
+.mut{color:var(--mut);font-size:13px}
+button,.btn{font:inherit;border:0;border-radius:12px;padding:10px 14px;background:var(--accent);color:#1b1b1b;font-weight:600;cursor:pointer}
+button.g{background:transparent;color:var(--tx);border:1px solid var(--bd)}
+button.s{padding:6px 10px;font-size:13px}
+input,select,textarea{font:inherit;width:100%;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);margin:4px 0}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.row>.fit{flex:0 0 auto}
+.ex{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--bd)}
+.ex input{width:22px;height:22px;margin:0;accent-color:var(--accent);flex:0 0 auto}
+.ex.d span{text-decoration:line-through;color:var(--mut)}
+.tag{font-size:11px;padding:2px 8px;border-radius:99px;background:var(--accent);color:#fff;font-weight:700}
+.bar{height:6px;background:var(--bd);border-radius:9px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--accent)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;background:none;color:var(--mut);font-size:11px;padding:6px 2px;border-radius:10px}
+nav button b{display:block;font-size:20px}nav button.on{color:var(--accent)}
+.msg{padding:10px 12px;border-radius:14px;margin:8px 0;max-width:92%;white-space:pre-wrap;overflow-wrap:anywhere}
+.me{background:var(--accent);color:#fff;margin-left:auto}.ai{background:var(--card);border:1px solid var(--bd)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.chips button{padding:6px 10px;font-size:13px}
+.sw{display:flex;gap:10px;flex-wrap:wrap}.sw i{width:34px;height:34px;border-radius:50%;cursor:pointer;border:3px solid var(--card);box-shadow:0 0 0 1px var(--bd)}
+#toast{position:fixed;left:16px;right:16px;top:calc(10px + env(safe-area-inset-top,0px));background:var(--tx);color:var(--bg);padding:12px;border-radius:12px;display:none;z-index:9}
+.card{border-radius:22px}button,.btn{border-radius:99px}input,select,textarea{border-radius:14px}.me,.tag{color:#1b1b1b}
+.hero{border-radius:26px;padding:96px 16px 14px;color:#fff;background:linear-gradient(160deg,#0b1d4d,#3a1c8f 55%,#c2410c);position:relative;overflow:hidden;margin-top:6px}
+.hero:after{content:'🏋️';position:absolute;right:16px;top:44px;font-size:60px;opacity:.9}
+.hero h2{margin:0 0 8px;font-size:22px}.hero .top{position:absolute;top:12px;right:12px;display:flex;gap:8px}
+.ib{width:38px;height:38px;border-radius:50%;padding:0;background:rgba(255,255,255,.22);color:#fff;font-size:17px}
+.hero .row{font-size:13px;opacity:.95}
+.av{display:inline-flex;width:34px;height:34px;border-radius:50%;align-items:center;justify-content:center;font-weight:700;color:#1b1b1b;flex:0 0 auto}
+.rk{display:flex;gap:18px;align-items:center}.rk>div{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--mut)}.rk b{display:block;color:var(--tx);font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.tile{background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:16px;min-height:86px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between}.tile span{font-size:22px}
+.post{background:var(--card);border:1px solid var(--bd);border-radius:22px;padding:12px;margin:10px 0}.post .hd{display:flex;gap:8px;align-items:center;font-size:13px}.post .hd b{flex:1}.post p{margin:10px 0 6px}
+.lk{background:none;color:var(--tx);padding:4px 8px;border:1px solid var(--bd);font-size:13px}
+.wk{display:flex;gap:4px}.wk button{flex:1;padding:8px 0;font-size:12px;border-radius:12px;background:var(--card);color:var(--mut);border:1px solid var(--bd);display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}.wk button.on{background:var(--accent);color:#1b1b1b;border-color:var(--accent)}.wk i{width:5px;height:5px;border-radius:50%;background:var(--accent)}.wk button.on i{background:#1b1b1b}
+/* ---- redesign ---- */
+body{font-family:'Barlow',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;background:radial-gradient(700px 360px at 50% -140px,color-mix(in srgb,var(--accent) 24%,transparent),transparent) no-repeat,var(--bg);padding-bottom:104px}
+h1,h2,h3,.tag,nav button,.hero h2{font-family:'Barlow Condensed','Arial Narrow',sans-serif;text-transform:uppercase;letter-spacing:.03em}
+header h1{font-size:25px;font-weight:800}header small{letter-spacing:.08em;text-transform:uppercase;font-size:11px}
+h2{font-size:32px;font-weight:800;line-height:1;margin:14px 0 6px}h3{font-size:20px;font-weight:700}
+main{padding:8px 16px 16px}
+.card,.post,.tile{border-radius:22px;box-shadow:0 14px 34px -22px rgba(0,0,0,.55);transition:transform .15s ease,border-color .15s ease}
+.tile:active,.card[onclick]:active{transform:scale(.98)}.tile:hover{border-color:var(--accent)}
+.tile span{width:44px;height:44px;border-radius:14px;background:color-mix(in srgb,var(--accent) 16%,transparent);display:grid;place-items:center;font-size:22px}
+button,.btn{font-weight:700;letter-spacing:.01em;box-shadow:0 10px 22px -12px var(--accent);transition:transform .12s ease}
+button:active{transform:scale(.96)}button.g,.lk,.wk button,nav button,.ib{box-shadow:none}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:0;border-color:transparent}
+.hero{background:linear-gradient(140deg,#0a0a0f 0%,#1c1433 52%,color-mix(in srgb,var(--accent) 80%,#000) 150%);padding:110px 18px 16px;box-shadow:0 22px 46px -26px var(--accent)}
+.hero:after{content:'26';font:800 150px/1 'Barlow Condensed',sans-serif;right:8px;top:6px;opacity:.12;color:#fff}
+.hero h2{font-size:38px;line-height:.95;margin:0 0 10px}
+.bar{height:8px;border-radius:99px}.bar i{border-radius:99px;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 70%,#fff),var(--accent));transition:width .4s ease}
+.ex{padding:12px 0}
+.ex input{appearance:none;-webkit-appearance:none;width:26px;height:26px;border:2px solid var(--bd);border-radius:50%;display:grid;place-content:center;cursor:pointer;transition:all .15s ease}
+.ex input:checked{background:var(--accent);border-color:var(--accent)}.ex input:checked:after{content:'\2713';color:#1b1b1b;font-size:15px;font-weight:800;line-height:1}
+.ex span b{margin-left:6px;padding:2px 9px;border-radius:99px;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent);font-size:13px}
+.wk button.on{box-shadow:0 8px 18px -10px var(--accent)}
+.tag{font-size:13px;letter-spacing:.06em}
+nav{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:6px;border:1px solid var(--bd);border-radius:28px;background:color-mix(in srgb,var(--card) 84%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 18px 40px -18px rgba(0,0,0,.6);max-width:620px;margin:0 auto}
+nav button{font-size:12px;font-weight:700;border-radius:22px;padding:8px 2px}nav button.on{background:color-mix(in srgb,var(--accent) 16%,transparent)}
+nav button b svg{display:block;margin:0 auto 2px}
+.ex span{flex:1}.pl{flex:0 0 auto;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent);text-decoration:none;font-size:13px;padding-left:2px}.pl:active{transform:scale(.92)}
+.cam{display:block;text-align:center;cursor:pointer;margin:4px 0}.cam.g{background:transparent;color:var(--tx);border:1px solid var(--bd);box-shadow:none}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ba figure{margin:0;position:relative}.ba img,.ph img{width:100%;display:block;border-radius:16px;object-fit:cover;aspect-ratio:3/4}
+.ba figcaption{position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;padding:2px 9px;border-radius:99px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}.ph{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:8px}
+.pi{display:flex;justify-content:space-between;font-size:13px;margin:8px 4px 6px}.pa{display:flex;gap:6px}.pa button{flex:1;padding:7px 0}
+.post .pimg{width:100%;display:block;border-radius:16px;max-height:420px;object-fit:cover;margin:8px 0}
+/* ---- acabamento editorial ---- */
+body{font:15px/1.5 'Manrope',-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);letter-spacing:.005em}
+h1,h2,h3,.hero h2{font-family:'Fraunces',Georgia,serif;text-transform:none;letter-spacing:-.015em}
+header{padding:18px 18px 8px}header h1{font-size:22px;font-weight:600}header small{letter-spacing:.14em;font-size:10px;font-weight:600}
+h2{font-size:30px;font-weight:500;line-height:1.1;margin:18px 0 6px}h3{font-size:18px;font-weight:600}
+.mut{font-size:13px}
+.card,.post,.tile,.ph{border-radius:18px;box-shadow:none;background:var(--card);border:1px solid var(--bd)}
+.card{padding:18px;margin:12px 0}
+button,.btn{border-radius:12px;box-shadow:none;font-weight:700;letter-spacing:0;padding:11px 16px}
+button.g,.lk{background:transparent;border:1px solid var(--bd);color:var(--tx)}button.s{padding:7px 12px;border-radius:10px}
+input,select,textarea{border-radius:12px;padding:12px}
+.tag{background:transparent;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);color:var(--accent);font:700 10px 'Manrope',sans-serif;text-transform:uppercase;letter-spacing:.1em;padding:3px 9px}
+.hero{border-radius:22px;background:radial-gradient(120% 140% at 100% 0,color-mix(in srgb,var(--accent) 24%,transparent),transparent 62%),#101114;border:1px solid #23252c;box-shadow:none;padding:120px 20px 18px}
+.hero:after{content:'26';font:500 150px/1 'Fraunces',serif;right:16px;top:2px;color:transparent;-webkit-text-stroke:1px color-mix(in srgb,var(--accent) 55%,transparent);opacity:.8}
+.hero h2{font-size:36px;font-weight:500;line-height:1.02;margin:0 0 12px}
+.ib{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);display:grid;place-items:center}
+.tile{min-height:96px;padding:16px}.tile span{width:40px;height:40px;border-radius:12px;background:transparent;border:1px solid var(--bd);color:var(--accent)}
+.bar{height:4px}.bar i{background:var(--accent)}
+.ex span b{background:none;padding:0;color:var(--mut);font-weight:600;margin-left:8px;font-variant-numeric:tabular-nums}
+.ex.d span b{color:var(--mut)}
+.pl{background:transparent;border:1px solid var(--bd);color:var(--tx)}
+.wk button{border-radius:10px;font-weight:600}.wk button.on{box-shadow:none}
+nav{border-radius:20px;box-shadow:0 12px 30px -16px rgba(0,0,0,.5);padding:6px 4px}
+nav button{font:600 10.5px 'Manrope',sans-serif;letter-spacing:.02em;text-transform:none;border-radius:14px}
+nav button.on{background:none;color:var(--accent)}nav button.on:after{content:'';display:block;width:4px;height:4px;border-radius:50%;background:var(--accent);margin:3px auto 0}
+.me{border-radius:16px 16px 4px 16px}.ai{border-radius:16px 16px 16px 4px}
+.ba img,.ph img,.post .pimg{border-radius:12px}
+.hero:after{content:'27'}
+</style>
+</head>
+<body>
+<div id="toast"></div>
+<header>
+<svg width="42" height="42" viewBox="0 0 64 64" aria-label="Logo VN Treinos"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--accent)"/><stop offset="1" stop-color="#7a1fff"/></linearGradient></defs><rect width="64" height="64" rx="14" style="fill:var(--accent)"/><path d="M13 16l10 24 10-24M37 40V16l14 24V16" fill="none" stroke="#14110a" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 51h40M15 46v10M20 47v8M44 47v8M49 46v10" stroke="#14110a" stroke-width="3.4" stroke-linecap="round"/></svg>
+<div><h1>VN Treinos</h1><small>by VA Company</small></div>
+</header>
+<main id="app"></main>
+<nav id="nav"></nav>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const uid=()=>Math.random().toString(36).slice(2,9);
+const DEF={p:{nome:'',obj:'Hipertrofia',nivel:'Iniciante',dias:4,peso:'',alt:'',rest:'',papel:'Aluno'},accent:'#f5a524',theme:'auto',
+w:[{id:uid(),nome:'A · Peito e Tríceps',o:'Personal',dias:[0,3],ex:[['Supino reto','4x10'],['Supino inclinado','3x12'],['Crucifixo','3x12'],['Tríceps corda','3x12']].map(e=>({n:e[0],r:e[1],d:0}))},
+{id:uid(),nome:'B · Costas e Bíceps',o:'Personal',dias:[1,4],ex:[['Puxada frontal','4x10'],['Remada curvada','3x10'],['Rosca direta','3x12']].map(e=>({n:e[0],r:e[1],d:0}))},
+{id:uid(),nome:'C · Pernas',o:'Personal',dias:[2,5],ex:[['Agachamento','4x10'],['Leg press','4x12'],['Cadeira extensora','3x15']].map(e=>({n:e[0],r:e[1],d:0}))}],
+rem:[{id:uid(),t:'Beber 500 ml de água ao acordar',h:'07:00',d:0},{id:uid(),t:'Treino do dia',h:'18:00',d:0}],plan:'',chat:[],feed:[{u:'Marina',t:'Avançando na competição 💪',h:'09:05',l:1,m:0},{u:'Luana',t:'Hoje foi treino de superiores!',h:'09:01',l:3,m:0}]};
+let S;try{S=JSON.parse(localStorage.getItem('vnt1'))}catch(e){}
+S=Object.assign(JSON.parse(JSON.stringify(DEF)),S||{});
+S.w.forEach((w,i)=>{if(!w.dias)w.dias=[[0,3],[1,4],[2,5]][i%3]});S.p.dsem=S.p.dsem||[0,1,2,3];
+const save=()=>{try{localStorage.setItem('vnt1',JSON.stringify(S))}catch(e){}};
+let tab='inicio',busy=false,form=false,fired={};
+function theme(){const r=document.documentElement;r.style.setProperty('--accent',S.accent);S.theme==='auto'?r.removeAttribute('data-theme'):r.setAttribute('data-theme',S.theme)}
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',4500)}
+const TABS=[['inicio','🏠','Início'],['treinos','🏋️','Treinos'],['ia','🤖','Coach IA'],['nutri','🥗','Nutrição'],['perfil','🎨','Perfil']];
+const IC={inicio:'M3 11l9-8 9 8M5 10v10h14V10',treinos:'M6 6v12M18 6v12M3 9v6M21 9v6M6 12h12',ia:'M4 5h16v11H9l-5 4z',nutri:'M12 7c-2-3-8-2-8 4 0 5 4 9 8 9s8-4 8-9c0-6-6-7-8-4zM12 7c0-2 1-4 3-5',perfil:'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c0-4 4-6 8-6s8 2 8 6'};
+function nav(){$('#nav').innerHTML=TABS.map(t=>`<button class="${tab==t[0]?'on':''}" onclick="go('${t[0]}')"><b><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${IC[t[0]]}"/></svg></b>${t[2]}</button>`).join('')}
+function go(t){tab=t;form=false;render()}
+function prof(){const p=S.p;return `Aluno: ${p.nome||'não informado'}; objetivo: ${p.obj}; nível: ${p.nivel}; dias/semana: ${p.dias}; peso: ${p.peso||'?'} kg; altura: ${p.alt||'?'} cm; restrições alimentares/lesões: ${p.rest||'nenhuma'}.`}
+const SYS='Você é o coach do app VN Treinos (VA Company). Responda em português do Brasil, de forma curta, prática e motivadora. Em nutrição dê orientação básica e geral e lembre de consultar nutricionista; em dor ou lesão, recomende um profissional. ';
+async function ai(q,onText,hist){
+  const sample=await claude.use('sample');
+  if(!sample){toast('Coach de IA indisponível nesta versão do app.');return null}
+  const msgs=(hist||[]).slice(-8).map(m=>({role:m.r,content:m.c}));
+  msgs.push({role:'user',content:SYS+'\n'+prof()+'\n\n'+q});
+  const r=await sample(msgs,{cache:false,onText:x=>onText&&onText(x.text)});
+  return r.text;
+}
+async function aiJson(q){
+  const sample=await claude.use('sample');
+  if(!sample){toast('Coach de IA indisponível nesta versão do app.');return null}
+  return sample.json(SYS+'\n'+prof()+'\n\n'+q+'\nResponda SOMENTE JSON.',{cache:false});
+}
+/* ---------- Treinos ---------- */
+function vTreinos(){
+  let h=`<h2>${S.p.nome?'Olá, '+esc(S.p.nome)+' 👋':'Seus treinos'}</h2><div class="mut">Objetivo: ${esc(S.p.obj)} · ${S.p.dias}x por semana</div>`;
+  h+=`<div class="row" style="margin:10px 0"><button onclick="form=!form;render()">＋ Novo treino</button></div>`;
+  h+=semana();
+  if(form)h+=`<div class="card"><h3>Novo treino</h3>${chipsFd()}
+  <input id="nn" placeholder="Nome (ex.: D · Ombros)"><textarea id="ne" rows="4" placeholder="Um exercício por linha:&#10;Desenvolvimento - 4x10&#10;Elevação lateral - 3x15"></textarea>
+  <div class="row"><button onclick="addW()">Salvar</button><button class="g" onclick="genW()" ${busy?'disabled':''}>✨ Gerar com IA</button></div>
+  <div class="mut">Com a IA, escreva no nome o foco desejado (ex.: “pernas, 45 min, só halteres”) e deixe os exercícios vazios.</div></div>`;
+  const vis=S.w.filter(w=>sel==7||(w.dias||[]).includes(sel));
+  if(!vis.length)h+=`<div class="card" style="text-align:center">😴 Dia de descanso<div class="mut">Nenhum treino neste dia.</div></div>`;
+  vis.forEach(w=>{const d=w.ex.filter(e=>e.d).length,pc=w.ex.length?d/w.ex.length*100:0;
+    h+=`<div class="card"><div class="row"><h3>${esc(w.nome)}</h3><span class="fit tag">${esc(w.o)}</span></div>
+    <div class="bar"><i style="width:${pc}%"></i></div>${chipsW(w)}`;
+    w.ex.forEach((e,i)=>h+=`<label class="ex ${e.d?'d':''}"><input type="checkbox" ${e.d?'checked':''} onchange="chk('${w.id}',${i})"><span>${esc(e.n)} <b>${esc(e.r)}</b></span><a class="pl" href="https://www.youtube.com/results?search_query=${encodeURIComponent('como fazer '+e.n+' execução correta')}" target="_blank" rel="noopener" aria-label="Ver execução de ${esc(e.n)}">▶</a></label>`);
+    h+=`<div class="row" style="margin-top:8px"><button class="g s" onclick="rst('${w.id}')">Zerar</button><button class="g s" onclick="delW('${w.id}')">Excluir</button></div></div>`});
+  return h}
+/* ---------- Divisão semanal ---------- */
+const DN=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'];
+let sel=(new Date().getDay()+6)%7,fd=[];
+function dfl(){const r=fd.length?fd.slice():(sel<7?[sel]:[]);fd=[];return r}
+function setSel(i){sel=i;render()}
+function semana(){const tem=i=>S.w.some(w=>(w.dias||[]).includes(i));
+  return `<div class="wk">${DN.map((n,i)=>`<button class="${sel==i?'on':''}" onclick="setSel(${i})">${n}<i style="${tem(i)?'':'opacity:0'}"></i></button>`).join('')}</div>
+  <div class="row" style="margin:8px 0"><button class="g s" onclick="genSem()" ${busy?'disabled':''}>✨ Montar minha semana com IA</button><button class="g s" onclick="setSel(7)">Ver todos</button></div>`}
+function chipsW(w){return `<div class="mut">Dias deste treino</div><div class="wk" style="margin:4px 0 8px">${DN.map((n,i)=>`<button class="${(w.dias||[]).includes(i)?'on':''}" onclick="tgW('${w.id}',${i})">${n}</button>`).join('')}</div>`}
+function tgW(id,i){const w=S.w.find(x=>x.id==id);w.dias=w.dias||[];const k=w.dias.indexOf(i);k<0?w.dias.push(i):w.dias.splice(k,1);save();render()}
+function chipsFd(){return `<div class="mut">Em quais dias da semana?</div><div class="wk" style="margin:4px 0 8px">${DN.map((n,i)=>`<button class="${fd.includes(i)?'on':''}" onclick="tgFd(${i},this)">${n}</button>`).join('')}</div>`}
+function tgFd(i,el){const k=fd.indexOf(i);k<0?fd.push(i):fd.splice(k,1);el.classList.toggle('on')}
+function chipsP(){return `<div class="wk" style="margin:4px 0 8px">${DN.map((n,i)=>`<button class="${S.p.dsem.includes(i)?'on':''}" onclick="tgP(${i},this)">${n}</button>`).join('')}</div>`}
+function tgP(i,el){const k=S.p.dsem.indexOf(i);k<0?S.p.dsem.push(i):S.p.dsem.splice(k,1);el.classList.toggle('on');save()}
+function hojeCard(){const h=(new Date().getDay()+6)%7,l=S.w.filter(w=>(w.dias||[]).includes(h));
+  return `<div class="card" onclick="sel=${h};go('treinos')" style="cursor:pointer"><div class="mut">Hoje · ${DN[h]}</div><h3 style="margin:2px 0">${l.length?l.map(w=>esc(w.nome)).join(' + '):'😴 Dia de descanso'}</h3></div>`}
+async function genSem(){const ds=[...S.p.dsem].sort();if(!ds.length)return toast('Escolha os dias de treino no Perfil.');busy=true;toast('Montando sua semana…');render();
+  try{const j=await aiJson(`Monte a divisão semanal de treino. Dias de treino (0=Seg, 1=Ter, 2=Qua, 3=Qui, 4=Sex, 5=Sáb, 6=Dom): ${JSON.stringify(ds)}. Crie um treino para cada um desses dias, variando o foco muscular. Formato: {"treinos":[{"nome":string,"dia":número,"exercicios":[{"nome":string,"series_reps":"4x10"}]}]} com 5 a 6 exercícios por treino.`);
+    if(j&&j.treinos){j.treinos.forEach(t=>S.w.unshift({id:uid(),nome:t.nome,o:'IA',dias:[Math.min(6,Math.max(0,+t.dia||0))],ex:t.exercicios.map(e=>({n:e.nome,r:e.series_reps||'3x12',d:0}))}));save()}}
+  catch(e){toast('Não consegui gerar agora. Tente de novo.')}busy=false;render()}
+function chk(id,i){const w=S.w.find(x=>x.id==id);w.ex[i].d=w.ex[i].d?0:1;save();render()}
+function rst(id){S.w.find(x=>x.id==id).ex.forEach(e=>e.d=0);save();render()}
+function delW(id){S.w=S.w.filter(x=>x.id!=id);save();render()}
+function addW(){const n=$('#nn').value.trim(),t=$('#ne').value.trim();if(!n||!t)return toast('Preencha o nome e os exercícios.');
+  const ex=t.split('\n').filter(Boolean).map(l=>{const p=l.split(/\s[-–]\s/);return{n:p[0].trim(),r:(p[1]||'3x12').trim(),d:0}});
+  S.w.unshift({id:uid(),nome:n,o:S.p.papel=='Personal'?'Personal':'Manual',ex,dias:dfl()});form=false;save();render()}
+async function genW(){const f=$('#nn').value.trim()||'treino completo';busy=true;toast('Gerando treino personalizado…');
+  try{const j=await aiJson(`Crie UM treino de academia para o foco: "${f}". Formato: {"nome":string,"exercicios":[{"nome":string,"series_reps":"4x10"}]} com 5 a 7 exercícios adequados ao perfil.`);
+    if(j&&j.exercicios){S.w.unshift({id:uid(),nome:j.nome||f,o:'IA',dias:dfl(),ex:j.exercicios.map(e=>({n:e.nome,r:e.series_reps||'3x12',d:0}))});form=false;save()}}
+  catch(e){toast('Não consegui gerar agora. Tente de novo.')}busy=false;render()}
+/* ---------- Coach IA ---------- */
+function vIA(){
+  let h=`<h2>Coach IA</h2><div class="mut">Tire dúvidas de treino, execução e rotina.</div><div class="chips">`+
+  ['Como montar meu treino da semana?','Como fazer agachamento certo?','Estou sem tempo: treino de 30 min','Dicas para evitar lesões'].map(q=>`<button class="g" onclick="send(this.textContent)">${q}</button>`).join('')+`</div><div id="chat">`;
+  S.chat.forEach(m=>h+=`<div class="msg ${m.r=='user'?'me':'ai'}">${md(m.c)}</div>`);
+  return h+`</div><div class="row" style="position:sticky;bottom:80px"><input id="q" placeholder="Pergunte ao coach…" onkeydown="if(event.key=='Enter')send()"><button class="fit" onclick="send()">Enviar</button></div>`}
+async function send(t){const q=t||$('#q').value.trim();if(!q||busy)return;busy=true;const hist=S.chat.slice();
+  S.chat.push({r:'user',c:q});S.chat.push({r:'assistant',c:'…'});render();window.scrollTo(0,document.body.scrollHeight);
+  try{const r=await ai(q,x=>{S.chat[S.chat.length-1].c=x;const el=document.querySelector('#chat .ai:last-child');if(el)el.innerHTML=md(x)},hist);
+    if(r==null)S.chat.splice(-2);else S.chat[S.chat.length-1].c=r}
+  catch(e){S.chat[S.chat.length-1].c='Não consegui responder agora. Tente novamente em instantes.'}
+  busy=false;save();render();window.scrollTo(0,document.body.scrollHeight)}
+/* ---------- Nutrição ---------- */
+function vNutri(){return `<h2>Nutrição</h2><div class="mut">Orientação básica com base no seu perfil. Não substitui nutricionista.</div>
+<div class="card"><h3>Plano alimentar do dia</h3><div class="mut">${esc(S.p.obj)} · restrições: ${esc(S.p.rest||'nenhuma')}</div>
+<button style="margin-top:8px" onclick="plan()" ${busy?'disabled':''}>✨ Gerar plano com IA</button></div>
+${S.plan?`<div class="card"><div class="msg ai" style="border:0;padding:0;margin:0;max-width:100%">${md(S.plan)}</div></div>`:''}
+<div class="card"><h3>Pergunte sobre alimentação</h3><div class="chips">${['O que comer antes do treino?','E depois do treino?','Quanta proteína preciso por dia?','Quanto de água beber?'].map(q=>`<button class="g" onclick="nq(this.textContent)">${q}</button>`).join('')}</div><div id="na"></div></div>`}
+async function plan(){busy=true;toast('Montando seu plano…');render();
+  try{const r=await ai('Monte um plano alimentar básico de 1 dia (café, lanche, almoço, pré-treino, pós-treino, jantar) com porções simples em medidas caseiras e uma estimativa de proteína diária, adequado ao objetivo e às restrições. Termine com um aviso curto para procurar nutricionista.',null);if(r){S.plan=r;save()}}
+  catch(e){toast('Não consegui gerar agora.')}busy=false;render()}
+async function nq(q){if(busy)return;busy=true;const el=$('#na');el.innerHTML='<div class="msg ai">…</div>';
+  try{await ai(q+' (responda em até 6 linhas, foco nutrição)',x=>el.innerHTML=`<div class="msg ai">${md(x)}</div>`)}catch(e){el.innerHTML='<div class="msg ai">Tente novamente em instantes.</div>'}busy=false}
+/* ---------- Lembretes ---------- */
+function vLem(){let h=`<h2>Lembretes</h2><div class="mut">Tarefas e horários do seu plano.</div>
+<div class="card"><input id="rt" placeholder="Ex.: Tomar creatina"><div class="row"><input id="rh" type="time" value="08:00"><button class="fit" onclick="addR()">Adicionar</button></div>
+<button class="g s" onclick="notif()">🔔 Ativar notificações</button><div class="mut">Os avisos disparam com o app aberto. Para alertas em segundo plano é preciso a versão nativa.</div></div>`;
+  [...S.rem].sort((a,b)=>a.h.localeCompare(b.h)).forEach(r=>h+=`<div class="card ex" style="margin:6px 0;border-top:1px solid var(--bd)"><input type="checkbox" ${r.d?'checked':''} onchange="tgR('${r.id}')"><span style="flex:1" class="${r.d?'mut':''}">${esc(r.t)}</span><b>${esc(r.h)}</b><button class="g s" onclick="dlR('${r.id}')">✕</button></div>`);return h}
+function addR(){const t=$('#rt').value.trim();if(!t)return;S.rem.push({id:uid(),t,h:$('#rh').value||'08:00',d:0});save();render()}
+function tgR(id){const r=S.rem.find(x=>x.id==id);r.d=r.d?0:1;save();render()}
+function dlR(id){S.rem=S.rem.filter(x=>x.id!=id);save();render()}
+function notif(){try{Notification.requestPermission().then(p=>toast(p=='granted'?'Notificações ativadas.':'Permissão negada.'))}catch(e){toast('Este navegador não suporta notificações.')}}
+setInterval(()=>{const n=new Date(),hm=n.toTimeString().slice(0,5),day=n.toDateString();
+  S.rem.forEach(r=>{if(!r.d&&r.h==hm&&fired[r.id]!=day+hm){fired[r.id]=day+hm;toast('⏰ '+r.t);try{if(Notification.permission=='granted')new Notification('VN Treinos',{body:r.t})}catch(e){}}})},20000);
+/* ---------- Perfil ---------- */
+function vPerfil(){const p=S.p,o=(a,v)=>a.map(x=>`<option ${x==v?'selected':''}>${x}</option>`).join('');
+return `<h2>Perfil e personalização</h2>
+<div class="card"><h3>Seus dados</h3>
+<input id="pn" placeholder="Seu nome" value="${esc(p.nome)}">
+<select id="pp">${o(['Aluno','Personal'],p.papel)}</select>
+<select id="po">${o(['Hipertrofia','Emagrecimento','Resistência','Força','Saúde e bem-estar'],p.obj)}</select>
+<select id="pv">${o(['Iniciante','Intermediário','Avançado'],p.nivel)}</select>
+<div class="mut">Dias da semana que posso treinar</div>${chipsP()}<div class="row"><input id="pd" type="number" min="1" max="7" placeholder="Dias/sem" value="${p.dias}"><input id="pw" type="number" placeholder="Peso (kg)" value="${esc(p.peso)}"><input id="pa" type="number" placeholder="Altura (cm)" value="${esc(p.alt)}"></div>
+<textarea id="pr" rows="2" placeholder="Restrições alimentares ou lesões">${esc(p.rest)}</textarea>
+<button onclick="savP()">Salvar perfil</button></div>
+<div class="card"><h3>Cor do app</h3><div class="sw">${['#f5a524','#ff4d2e','#2e7dff','#12b76a','#a855f7','#f5a524','#ec4899','#14b8c4'].map(c=>`<i style="background:${c}" onclick="setC('${c}')"></i>`).join('')}<input type="color" value="${S.accent}" style="width:44px;height:36px;padding:2px" onchange="setC(this.value)"></div>
+<h3 style="margin-top:14px">Tema</h3><div class="row">${[['auto','Auto'],['light','Claro'],['dark','Escuro']].map(t=>`<button class="${S.theme==t[0]?'':'g'}" onclick="setT('${t[0]}')">${t[1]}</button>`).join('')}</div></div>
+<div class="card"><h3>📱 Instalar no celular</h3><div class="mut"><b>iPhone:</b> abra o link no Safari › Compartilhar › Adicionar à Tela de Início.<br><b>Android:</b> abra no Chrome › menu ⋮ › Instalar app.</div></div>`}
+function savP(){const g=i=>$('#'+i).value;Object.assign(S.p,{nome:g('pn'),papel:g('pp'),obj:g('po'),nivel:g('pv'),dias:g('pd')||4,peso:g('pw'),alt:g('pa'),rest:g('pr')});save();toast('Perfil salvo ✅');render()}
+function setC(c){S.accent=c;save();theme();render()}
+function setT(t){S.theme=t;save();theme();render()}
+/* ---------- Início (estilo rede social fitness) ---------- */
+const CORES=['#f5c542','#7dd3fc','#f9a8d4','#86efac'];
+const av=(n,i)=>`<span class="av" style="background:${CORES[(i||0)%4]}">${esc((n||'?')[0].toUpperCase())}</span>`;
+const pts=()=>S.w.reduce((a,w)=>a+w.ex.filter(e=>e.d).length*10,0);
+function vInicio(){
+  const me=pts(),eu=S.p.nome||'Eu';
+  const rk=[[eu,me]];
+  const rest=7-((new Date().getDay()+6)%7),pc=(7-rest+1)/7*100;
+  let h=`<div class="hero"><div class="top"><button class="ib" onclick="go('ia')">💬</button><button class="ib" onclick="go('lembretes')">🔔</button><button class="ib" onclick="toast('Busca em breve')">🔍</button></div>
+  <h2>Projeto verão 2027</h2><div class="row"><span>👥 Treinando em dupla</span><span style="text-align:right">Ver ranking →</span></div></div>
+  <div class="card"><div class="rk">${rk.slice(0,2).map((r,i)=>`<div>${av(r[0],i)}<span><b>${i+1}º lugar</b>${esc(r[0])} · ${r[1]} pts</span></div>`).join('')}</div>
+  <div class="bar" style="height:8px;margin-top:12px"><i style="width:${pc}%"></i></div><div class="mut" style="text-align:right">${rest} dias restantes</div></div>
+  ${hojeCard()}<div class="grid"><div class="tile" onclick="go('treinos')"><span>🏋️</span>Meus treinos →</div><div class="tile" onclick="go('nutri')"><span>🥗</span>Alimentação →</div>
+  <div class="tile" onclick="go('lembretes')"><span>⏰</span>Lembretes →</div><div class="tile" onclick="toast('Desafios: você soma 10 pts por exercício concluído!')"><span>🏆</span>Desafios →</div></div>
+  <div class="card"><div class="row"><input id="fp" placeholder="Compartilhe seu treino de hoje…" onkeydown="if(event.key=='Enter')postF()"><button class="fit" onclick="postF()">Postar</button></div></div>
+  <div class="mut" style="text-align:center">Hoje</div>`;
+  h+=feedHTML();
+  return h}
+/* ---------- Biblioteca + Evolução ---------- */
+S.fotos=S.fotos||[];let lib=false;
+const fi=id=>(S.fotos.find(x=>x.id==id)||{}).src,fdt=d=>d.split('-').reverse().join('/');
+const LIB=[['Peito e Tríceps','Força',[['Supino reto','4x8'],['Supino inclinado halteres','3x10'],['Crucifixo máquina','3x12'],['Tríceps testa','3x10'],['Tríceps corda','3x12']]],
+['Costas e Bíceps','Hipertrofia',[['Puxada frontal','4x10'],['Remada baixa','3x10'],['Remada unilateral','3x10'],['Rosca direta','3x10'],['Rosca martelo','3x12']]],
+['Pernas completo','Hipertrofia',[['Agachamento livre','4x8'],['Leg press 45','4x12'],['Cadeira extensora','3x12'],['Mesa flexora','3x12'],['Panturrilha em pé','4x15']]],
+['Ombros e Abdômen','Definição',[['Desenvolvimento com halteres','4x10'],['Elevação lateral','4x12'],['Elevação frontal','3x12'],['Abdominal supra','3x20'],['Prancha','3x40s']]],
+['Glúteos e Posterior','Hipertrofia',[['Stiff','4x10'],['Elevação pélvica','4x10'],['Afundo','3x12'],['Cadeira abdutora','3x15'],['Mesa flexora','3x12']]],
+['Full Body iniciante','Iniciante',[['Agachamento goblet','3x12'],['Supino com halteres','3x12'],['Remada curvada','3x12'],['Desenvolvimento','3x12'],['Prancha','3x30s']]]];
+IC.evo='M4 8h3l2-3h6l2 3h3v11H4zM12 17a3.5 3.5 0 100-7 3.5 3.5 0 000 7z';TABS.splice(4,0,['evo','','Evolução']);
+function addL(i){const t=LIB[i];S.w.unshift({id:uid(),nome:t[0],o:t[1],dias:sel<7?[sel]:[],ex:t[2].map(e=>({n:e[0],r:e[1],d:0}))});save();toast('Adicionado'+(sel<7?' em '+DN[sel]:''));render()}
+const _vT=vTreinos;
+vTreinos=function(){let p=`<div class='row' style='margin:10px 0 0'><button class='${lib?'':'g'}' onclick='lib=!lib;render()'>📚 Treinos prontos</button></div>`;
+  if(lib)p+=`<div class='card'><h3>Biblioteca</h3><div class='mut'>1. Escolha o dia · 2. Toque em Adicionar</div><div class='wk' style='margin:8px 0'>${DN.map((n,i)=>`<button class='${sel==i?'on':''}' onclick='setSel(${i})'>${n}</button>`).join('')}</div>${LIB.map((t,i)=>`<div class='ex'><span><strong>${t[0]}</strong> <span class='tag'>${t[1]}</span><br><small class='mut'>${t[2].length} exercícios · ${t[2].slice(0,3).map(e=>e[0]).join(', ')}…</small></span><button class='s' onclick='addL(${i})'>Adicionar</button></div>`).join('')}</div>`;
+  return _vT().replace(`<div class="row" style="margin:10px 0">`,p+`<div class="row" style="margin:10px 0">`)};
+function vEvo(){const F=S.fotos,dias=F.length?Math.round((Date.now()-new Date(F[F.length-1].d+'T12:00'))/864e5):0;
+  let h=`<h2>Minha evolução</h2><div class='mut'>Registre fotos e acompanhe sua transformação. As fotos ficam salvas só neste aparelho.</div>
+  <div class='card'><input id='fw' type='number' step='0.1' placeholder='Peso de hoje (kg), opcional'><div class='row'><label class='btn cam'>📷 Câmera<input type='file' accept='image/*' capture='environment' hidden onchange='addF(this.files[0])'></label><label class='btn cam g'>🖼️ Galeria<input type='file' accept='image/*' hidden onchange='addF(this.files[0])'></label></div></div>
+  <div class='grid'><div class='tile' style='min-height:76px'><span>📸</span>${F.length} fotos</div><div class='tile' style='min-height:76px'><span>📅</span>${dias} dias de jornada</div></div>`;
+  if(F.length>1){const a=F[F.length-1],b=F[0];h+=`<div class='card'><h3>Antes e depois</h3><div class='ba'><figure><img src='${a.src}' alt='Antes'><figcaption>${fdt(a.d)}${a.p?' · '+esc(a.p)+' kg':''}</figcaption></figure><figure><img src='${b.src}' alt='Agora'><figcaption>${fdt(b.d)}${b.p?' · '+esc(b.p)+' kg':''}</figcaption></figure></div></div>`}
+  h+=F.length?`<div class='fg'>${F.map((f,i)=>`<div class='ph'><img src='${f.src}' alt='Foto de ${fdt(f.d)}'><div class='pi'><b>${fdt(f.d)}</b><span class='mut'>${f.p?esc(f.p)+' kg':''}</span></div><div class='pa'><button class='s' onclick='shF(${i})'>Postar</button><button class='g s' onclick='sdF(${i})'>↗</button><button class='g s' onclick='dlF(${i})'>✕</button></div></div>`).join('')}</div>`:`<div class='card' style='text-align:center'>Nenhuma foto ainda.<div class='mut'>Tire a primeira para começar a acompanhar.</div></div>`;
+  return h+`<div class='mut' style='text-align:center'>Postar = publica no feed do app · ↗ = enviar por WhatsApp, Instagram etc.</div>`}
+function addF(f){if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,520/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+  S.fotos.unshift({id:uid(),d:new Date().toLocaleDateString('sv'),p:($('#fw')||{}).value||'',src:c.toDataURL('image/jpeg',.65)});S.fotos=S.fotos.slice(0,40);save();toast('Foto salva 📸');render()};im.src=r.result};r.readAsDataURL(f)}
+async function sdF(i){const f=S.fotos[i];try{const a=atob(f.src.split(',')[1]),u=new Uint8Array(a.length);for(let k=0;k<a.length;k++)u[k]=a.charCodeAt(k);const file=new File([u],'evolucao-'+f.d+'.jpg',{type:'image/jpeg'});
+  if(navigator.canShare&&navigator.canShare({files:[file]}))await navigator.share({files:[file],text:'Minha evolução no VN Treinos 💪'});else toast('Compartilhamento não disponível neste navegador.')}catch(e){}}
+function dlF(i){S.fotos.splice(i,1);save();render()}
+const ico=d=>`<svg width='22' height='22' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'><path d='${d}'/></svg>`;
+const TIP=['M6 6v12M18 6v12M3 9v6M21 9v6M6 12h12',IC.nutri,'M12 7v5l3 2M12 21a9 9 0 100-18 9 9 0 000 18z','M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0zM17 5h3v2a3 3 0 01-3 3M7 5H4v2a3 3 0 003 3'],HIP=['M4 5h16v11H9l-5 4z','M6 8a6 6 0 1112 0c0 6 2 7 2 7H4s2-1 2-7zM10 19a2 2 0 004 0','M11 18a7 7 0 100-14 7 7 0 000 14zM21 21l-5-5'],EP=[IC.evo,'M5 5h14v15H5zM5 10h14M9 3v4M15 3v4'];
+const _vI=vInicio;vInicio=function(){let a=0,b=0;return _vI().replace(/(<div class="tile"[^>]*>)<span>[^<]*<[/]span>/g,(m,t)=>t+'<span>'+ico(TIP[a++])+'</span>').replace(/(<button class="ib"[^>]*>)[^<]*</g,(m,t)=>t+ico(HIP[b++])+'<')};
+const _vE=vEvo;vEvo=function(){let k=0;return _vE().replace(/<span>[^<]*<[/]span>(?=\d)/g,()=>'<span>'+ico(EP[k++])+'</span>')};
+
+/* ---------- Feed compartilhado (Firebase) ---------- */
+let FB=null,UID=null,FEED=null,unsub=null,GR='';try{GR=localStorage.getItem('vn_gr')||''}catch(e){}
+const TTL=7*864e5,MAXP=30;
+const ago=t=>{const m=Math.floor((Date.now()-t)/6e4);return m<1?'agora':m<60?m+' min':m<1440?Math.floor(m/60)+' h':Math.floor(m/1440)+' d'};
+const left=t=>{const d=Math.ceil((t+TTL-Date.now())/864e5);return d<=1?'some hoje':'some em '+d+' dias'};
+const fbOk=()=>window.FIREBASE_CONFIG&&!String(window.FIREBASE_CONFIG.apiKey||'COLE').startsWith('COLE');
+async function fbInit(){if(FB)return FB;if(!fbOk())return null;const V='https://www.gstatic.com/firebasejs/10.14.1/';
+ const [A,Au,Fs]=await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-auth.js'),import(V+'firebase-firestore.js')]);
+ const app=A.initializeApp(window.FIREBASE_CONFIG),auth=Au.getAuth(app);await Au.signInAnonymously(auth);UID=auth.currentUser.uid;FB={fs:Fs,db:Fs.getFirestore(app)};return FB}
+const pdoc=id=>FB.fs.doc(FB.db,'grupos',GR,'posts',id);
+function feedHTML(){
+ if(!fbOk())return `<div class='card mut'>Feed desligado: falta colar os dados do Firebase no arquivo firebase-config.js.</div>`;
+ if(!GR)return `<div class='card'><h3>Feed da dupla</h3><div class='mut'>Combinem um código secreto (o mesmo nos dois celulares) para ver os posts um do outro.</div><div class='row' style='margin-top:10px'><input id='gr' placeholder='Ex.: vn-casal-2027'><button onclick='setGr()'>Entrar</button></div></div>`;
+ if(FEED===null)return `<div class='card mut'>Carregando feed…</div>`;
+ const foot=`<div class='mut' style='text-align:center'>Código: ${esc(GR)} · <a onclick='leaveGr()' style='text-decoration:underline'>trocar</a></div>`;
+ if(!FEED.length)return `<div class='card' style='text-align:center'>Nenhuma publicação ainda.<div class='mut'>Poste o primeiro treino da dupla.</div></div>`+foot;
+ return FEED.map((p,i)=>{const L=p.likes||[],me=L.includes(UID);return `<div class='post'><div class='hd'>${av(p.u||'?',i)}<b>${esc(p.u||'Alguém')}</b><span class='mut'>${ago(p.ts)} · ${left(p.ts)}</span></div>${p.t?`<p>${esc(p.t)}</p>`:''}${typeof p.img=='string'&&p.img.startsWith('data:image/jpeg;base64,')?`<img class='pimg' src='${p.img}' alt='Foto'>`:''}<div class='row'><button class='lk' onclick="likeP('${esc(p.id)}')">${me?'❤️':'🤍'} ${L.length}</button>${p.uid===UID?`<button class='lk' onclick="delP('${esc(p.id)}')">Excluir</button>`:''}</div></div>`}).join('')+foot}
+function setGr(){const v=(($('#gr')||{}).value||'').trim().toLowerCase().replace(/[^a-z0-9-]/g,'');if(v.length<6){toast('Use ao menos 6 caracteres (letras, números e hífen).');return}GR=v;try{localStorage.setItem('vn_gr',v)}catch(e){}FEED=null;render();feedStart()}
+function leaveGr(){GR='';try{localStorage.removeItem('vn_gr')}catch(e){}if(unsub)unsub();unsub=null;FEED=null;render()}
+async function addPost(t,img){if(!FB||!GR){toast('Entre no feed com o código da dupla (tela Início).');return false}
+ try{await FB.fs.addDoc(FB.fs.collection(FB.db,'grupos',GR,'posts'),{u:S.p.nome||'Eu',uid:UID,t:t||'',img:img||'',ts:Date.now(),likes:[]});return true}catch(e){toast('Não foi possível postar. Confira a internet e as regras do Firebase.');return false}}
+async function postF(){const el=$('#fp'),t=el.value.trim();if(!t)return;if(await addPost(t))el.value=''}
+async function shF(i){const f=S.fotos[i];if(await addPost('Minha evolução'+(f.p?' · '+f.p+' kg':''),f.src)){toast('Postado no feed!');go('inicio')}}
+async function likeP(id){const p=(FEED||[]).find(x=>x.id==id);if(!p||!FB)return;const L=(p.likes||[]).slice(),k=L.indexOf(UID);k<0?L.push(UID):L.splice(k,1);try{await FB.fs.updateDoc(pdoc(id),{likes:L})}catch(e){toast('Não foi possível curtir.')}}
+async function delP(id){try{await FB.fs.deleteDoc(pdoc(id))}catch(e){toast('Não foi possível excluir.')}}
+async function feedStart(){try{const f=await fbInit();if(!f||!GR){render();return}if(unsub)unsub();const fs=f.fs;
+ unsub=fs.onSnapshot(fs.query(fs.collection(f.db,'grupos',GR,'posts'),fs.orderBy('ts','desc'),fs.limit(80)),sn=>{const now=Date.now(),all=sn.docs.map(d=>({id:d.id,...d.data()}));
+  FEED=all.filter(p=>now-(p.ts||0)<TTL).slice(0,MAXP);const keep=new Set(FEED.map(p=>p.id));all.forEach(p=>{if(!keep.has(p.id))fs.deleteDoc(pdoc(p.id)).catch(()=>{})});
+  if(tab=='inicio'&&!(document.activeElement&&document.activeElement.id=='fp'))render()},()=>{FEED=[];if(tab=='inicio')render()})}catch(e){FEED=[];if(tab=='inicio')render()}}
+feedStart();
+const clean=s=>s.replace(/[\u{1F300}-\u{1FAFF}\u2728\u23F0]\s?/gu,m=>m.trim()=='\u{1F90D}'?m:'');
+function render(){nav();$('#app').innerHTML=clean({inicio:vInicio,treinos:vTreinos,ia:vIA,nutri:vNutri,lembretes:vLem,evo:vEvo,perfil:vPerfil}[tab]())}
+theme();render();
+</script>
+</body>
+</html>
